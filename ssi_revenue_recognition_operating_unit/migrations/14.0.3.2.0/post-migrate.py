@@ -9,7 +9,8 @@ from openupgradelib import openupgrade
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Post-migration for ssi_revenue_recognition_operating_unit 14.0.3.2.0.
 
     Defensive fill of revenue_recognition.operating_unit_id from its performance
@@ -20,6 +21,7 @@ def migrate(cr, version):
     this realign is an idempotent safety net that only touches rows whose stored
     value differs from the performance obligation.
     """
+    cr = env.cr
     _logger.info(
         "14.0.3.2.0 post-migrate: fill revenue_recognition.operating_unit_id from PoB"
     )

@@ -55,14 +55,16 @@ class PerformanceObligationAcceptance(models.Model):
         """
         if "operating_unit_id" in vals:
             for record in self.filtered(lambda r: r.state == "done"):
-                error_message = _(
-                    """
+                error_message = (
+                    _(
+                        """
 Context: Change operating unit
 Database ID: %s
 Problem: Operating unit cannot be changed once the document is done
 Solution: Restart the document (action_restart) before changing its
 operating unit
 """
+                    )
                     % (record.id,)
                 )
                 raise UserError(error_message)

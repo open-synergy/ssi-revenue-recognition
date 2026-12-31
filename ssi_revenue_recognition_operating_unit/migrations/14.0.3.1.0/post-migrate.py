@@ -9,7 +9,8 @@ from openupgradelib import openupgrade
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Post-migration for ssi_revenue_recognition_operating_unit 14.0.3.1.0.
 
     Defensive recompute of performance_obligation_acceptance.operating_unit_id.
@@ -26,6 +27,7 @@ def migrate(cr, version):
     "performance_obligation" (renamed by ssi_revenue_recognition, a dependency
     that loads first). Idempotent: only touches rows where the value differs.
     """
+    cr = env.cr
     _logger.info(
         "14.0.3.1.0 post-migrate: realign acceptance.operating_unit_id from PoB"
     )
