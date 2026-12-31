@@ -9,7 +9,8 @@ from openupgradelib import openupgrade
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Pre-migration for ssi_revenue_recognition_project 14.0.2.0.0.
 
     The service.type field ``pob_auto_create_project`` and the service.type
@@ -18,7 +19,12 @@ def migrate(cr, version):
     ownership to the bridge BEFORE reflection so the stored column is not
     dropped by the orphan cleanup, and delete the stale view (the bridge
     recreates it on install).
+
+    :param env: the migration environment
+    :param version: the version being migrated to (unused)
+    :return: nothing; updates ``ir_model_data`` and ``ir_ui_view`` rows
     """
+    cr = env.cr
     _logger.info("14.0.2.0.0 (ssi_revenue_recognition_project) pre-migrate: start")
 
     # 1. Hand off the service.type field ownership to the project bridge.
