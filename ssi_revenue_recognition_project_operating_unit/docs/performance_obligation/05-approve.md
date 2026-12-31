@@ -1,6 +1,6 @@
 # Approve Performance Obligation
 
-> **Module:** ssi_revenue_recognition_project_operating_unit
+> **Module:** `ssi_revenue_recognition_project_operating_unit`
 >
 > **Extends:** ssi_revenue_recognition_project — model `performance_obligation`, aksi
 > `05-approve`
