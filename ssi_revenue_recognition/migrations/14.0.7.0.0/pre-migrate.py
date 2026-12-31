@@ -33,7 +33,8 @@ _FIELD_XMLIDS_TO_BRIDGE = (
 )
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Pre-migration for 14.0.7.0.0.
 
     Final structural step of the service-contract decoupling, isolated in its
@@ -48,7 +49,12 @@ def migrate(cr, version):
        orphan cleanup when the bridge is not installed in the same run.
 
     Runs before the single schema reflection of this upgrade.
+
+    :param env: the migration environment
+    :param version: the version being migrated to
+    :return: nothing; renames the table and reassigns XML IDs
     """
+    cr = env.cr
     _logger.info("14.0.7.0.0 pre-migrate: start")
 
     # ------------------------------------------------------------------

@@ -466,13 +466,15 @@ class PerformanceObligation(models.Model):
         """
         self.ensure_one()
         if self.state not in ("confirm", "done"):
-            error_message = _(
-                """
+            error_message = (
+                _(
+                    """
 Context: Open document
 Database ID: %s
 Problem: Document cannot be opened from its current state
 Solution: Open the document only from the Confirm or Done state
 """
+                )
                 % (self.id,)
             )
             raise UserError(error_message)

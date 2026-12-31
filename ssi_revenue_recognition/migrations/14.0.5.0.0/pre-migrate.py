@@ -14,7 +14,8 @@ _NEW_MODEL = "performance_obligation"
 # at this stage; it is renamed to "performance_obligation" in the 14.0.7.0.0 pre-migration.
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Pre-migration for 14.0.5.0.0.
 
     Decouple performance obligation from service.contract:
@@ -27,7 +28,12 @@ def migrate(cr, version):
 
     Everything runs against the ORIGINAL stored schema (Odoo reflects the new
     schema only once, after all pre-migrations of this upgrade have run).
+
+    :param env: the migration environment
+    :param version: the version being migrated to
+    :return: nothing; migrates the PoB data and renames the model
     """
+    cr = env.cr
     _logger.info("14.0.5.0.0 pre-migrate: start")
 
     # ------------------------------------------------------------------
@@ -84,13 +90,15 @@ def migrate(cr, version):
     # ------------------------------------------------------------------
     # 0b. Add the new columns if they do not exist yet (idempotent).
     # ------------------------------------------------------------------
-    cr.execute(
+    openupgrade.logged_query(
+        cr,
         "ALTER TABLE service_contract_performance_obligation "
-        "ADD COLUMN IF NOT EXISTS source_analytic_account_id INTEGER"
+        "ADD COLUMN IF NOT EXISTS source_analytic_account_id INTEGER",
     )
-    cr.execute(
+    openupgrade.logged_query(
+        cr,
         "ALTER TABLE account_analytic_account "
-        "ADD COLUMN IF NOT EXISTS pob_planned_amount NUMERIC"
+        "ADD COLUMN IF NOT EXISTS pob_planned_amount NUMERIC",
     )
 
     # ------------------------------------------------------------------

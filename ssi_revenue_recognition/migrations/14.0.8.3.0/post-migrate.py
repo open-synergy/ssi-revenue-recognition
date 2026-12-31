@@ -4,12 +4,15 @@
 
 import logging
 
+from openupgradelib import openupgrade
+
 from odoo import SUPERUSER_ID, api
 
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Post-migration for 14.0.8.3.0.
 
     Backfill ``parent_id`` on every analytic account owned by a
@@ -32,9 +35,11 @@ def migrate(cr, version):
     record, and whose analytic account does not already point at that
     source, are written.  Re-running the script matches nothing.
 
-    :param cr: database cursor
-    :param version: version the module is upgraded from
+    :param env: the migration environment
+    :param version: the version being migrated to
+    :return: nothing; reparents PoB analytic accounts
     """
+    cr = env.cr
     _logger.info("14.0.8.3.0 post-migrate: backfill PoB analytic parent")
 
     env = api.Environment(cr, SUPERUSER_ID, {})

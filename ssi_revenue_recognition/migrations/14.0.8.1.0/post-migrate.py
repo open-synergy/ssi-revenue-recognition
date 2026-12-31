@@ -9,7 +9,8 @@ from openupgradelib import openupgrade
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Post-migration for 14.0.8.1.0.
 
     Resync the stored-related ``approval_template.model`` Char column with
@@ -26,7 +27,12 @@ def migrate(cr, version):
     This script is idempotent: if the column is already in sync (e.g. on a
     fresh install where the old name never existed), the UPDATE matches zero
     rows and does nothing.
+
+    :param env: the migration environment
+    :param version: the version being migrated to
+    :return: nothing; updates ``approval_template`` rows
     """
+    cr = env.cr
     _logger.info("14.0.8.1.0 post-migrate: resync approval_template.model")
 
     openupgrade.logged_query(

@@ -16,7 +16,8 @@ _STALE_VIEW_MODELS = (
 )
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Pre-migration for 14.0.6.0.0.
 
     Delete stale views for models no longer managed by this module (the
@@ -28,7 +29,12 @@ def migrate(cr, version):
     intentionally moved to 14.0.7.0.0 -- version 14.0.6.0.0 was already applied
     in some environments (e.g. dev) with a different meaning, so reusing it for
     new destructive operations would skip them there.
+
+    :param env: the migration environment
+    :param version: the version being migrated to
+    :return: nothing; deletes stale ``ir_ui_view`` rows
     """
+    cr = env.cr
     _logger.info("14.0.6.0.0 pre-migrate: start (stale view cleanup)")
 
     cr.execute(
