@@ -9,7 +9,8 @@ from openupgradelib import openupgrade
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Post-migration for ssi_performance_obligation_quality_control
     14.0.2.1.0.
 
@@ -27,7 +28,11 @@ def migrate(cr, version):
     is general (re-syncs ANY drifted model_name, not just the performance
     obligation one) and idempotent (touches zero rows on an already-consistent
     database).
+
+    :param env: the migration environment
+    :param version: the version being migrated to (unused)
     """
+    cr = env.cr
     _logger.info(
         "14.0.2.1.0 post-migrate: re-sync qc_worksheet.model_name from ir_model"
     )
