@@ -1,6 +1,6 @@
 # Create Performance Obligation
 
-> **Module:** ssi_performance_obligation_quality_control
+> **Module:** `ssi_performance_obligation_quality_control`
 >
 > **Extends:** ssi_revenue_recognition — model `performance_obligation`, action
 > `01-create`
