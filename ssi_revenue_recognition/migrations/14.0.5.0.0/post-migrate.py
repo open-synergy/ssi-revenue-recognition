@@ -9,7 +9,8 @@ from openupgradelib import openupgrade
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Post-migration for 14.0.5.0.0.
 
     Recompute the stored ``amount_total_pob`` / ``amount_diff_pob`` on the
@@ -20,7 +21,12 @@ def migrate(cr, version):
     upgrade, i.e. after the 14.0.6.0.0 pre-migration has already renamed the
     physical table to ``performance_obligation``. The new table name is used
     here on purpose.
+
+    :param env: the migration environment
+    :param version: the version being migrated to
+    :return: nothing; updates ``account_analytic_account`` rows
     """
+    cr = env.cr
     _logger.info("14.0.5.0.0 post-migrate: start")
 
     openupgrade.logged_query(

@@ -449,6 +449,7 @@ odoo.define("ssi_revenue_recognition.revenue_recognition_tour", function (requir
             {
                 content: "Click the Cancel button",
                 trigger: ".o_statusbar_buttons button:enabled:contains('Cancel')",
+                extra_trigger: ".o_form_view",
             },
             {
                 content: "Wizard is open",
