@@ -103,6 +103,10 @@ scenarios:
         as_user: "base.user_admin"
         context:
           bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve work log #1 (moves it to done)"
         action: "call"
@@ -137,6 +141,10 @@ scenarios:
         as_user: "base.user_admin"
         context:
           bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve work log #2 (moves it to done)"
         action: "call"
@@ -171,6 +179,10 @@ scenarios:
         as_user: "base.user_admin"
         context:
           bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve work log #3 (moves it to done)"
         action: "call"
@@ -298,6 +310,10 @@ scenarios:
         as_user: "base.user_admin"
         context:
           bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve work log A (moves it to done)"
         action: "call"
@@ -332,6 +348,10 @@ scenarios:
         as_user: "base.user_admin"
         context:
           bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve work log B (moves it to done)"
         action: "call"
@@ -512,6 +532,10 @@ scenarios:
         as_user: "base.user_admin"
         context:
           bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve the disallowed work log (moves it to done)"
         action: "call"

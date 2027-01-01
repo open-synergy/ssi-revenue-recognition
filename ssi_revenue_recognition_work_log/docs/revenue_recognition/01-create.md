@@ -1,6 +1,6 @@
 # Create Revenue Recognition
 
-> **Module:** ssi_revenue_recognition_work_log
+> **Module:** `ssi_revenue_recognition_work_log`
 >
 > **Extends:** ssi_revenue_recognition — model `revenue_recognition`, action `01-create`
 

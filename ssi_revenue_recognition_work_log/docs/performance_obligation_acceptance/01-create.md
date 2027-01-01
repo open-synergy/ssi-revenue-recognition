@@ -1,6 +1,6 @@
 # Create Performance Obligation Acceptance
 
-> **Module:** ssi_revenue_recognition_work_log
+> **Module:** `ssi_revenue_recognition_work_log`
 >
 > **Extends:** ssi_revenue_recognition — model `performance_obligation_acceptance`,
 > action `01-create`
