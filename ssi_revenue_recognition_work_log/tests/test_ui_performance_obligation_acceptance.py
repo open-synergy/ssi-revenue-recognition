@@ -89,8 +89,14 @@ class TestUiPerformanceObligationAcceptance(HttpSavepointCase):
                 "analytic_account_id": pob_aa.id,
             }
         )
-        work_log.with_context(bypass_policy_check=True).action_confirm()
-        work_log.with_context(bypass_policy_check=True).action_approve_approval()
+        # Confirm and approve as a real approver (admin is in the work log
+        # validator group named by the approval template). OdooBot, the
+        # fixture env user, is inactive and never counts as approver.
+        # The cache is dropped so `approve_ok` is recomputed after confirm.
+        work_log.with_user(cls.admin).action_confirm()
+        work_log.invalidate_cache()
+        work_log.with_user(cls.admin).action_approve_approval()
+        cls.work_log = work_log
 
     def test_create(self):
         """Run the delta create tour for
@@ -98,6 +104,10 @@ class TestUiPerformanceObligationAcceptance(HttpSavepointCase):
 
         IK: docs/performance_obligation_acceptance/01-create.md
         """
+        self.work_log.invalidate_cache()
+        self.assertEqual(self.work_log.state, "done")
+        self.assertEqual(self.work_log.approval_ids.mapped("status"), ["approved"])
+        self.assertEqual(self.work_log.approval_ids.mapped("user_id"), self.admin)
         self.start_tour(
             "/web",
             "ssi_revenue_recognition_work_log_performance_obligation_acceptance_create",
