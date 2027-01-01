@@ -1,6 +1,6 @@
 # Create Revenue Recognition
 
-> **Module:** ssi_revenue_recognition_operating_unit
+> **Module:** `ssi_revenue_recognition_operating_unit`
 >
 > **Extends:** ssi_revenue_recognition — model `revenue_recognition`, action `01-create`
 
